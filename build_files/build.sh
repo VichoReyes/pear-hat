@@ -9,8 +9,29 @@ set -ouex pipefail
 # List of rpmfusion packages can be found here:
 # https://mirrors.rpmfusion.org/mirrorlist?path=free/fedora/updates/43/x86_64/repoview/index.html&protocol=https&redirect=1
 
-# this installs a package from fedora repos
-dnf5 install -y tmux 
+# Add VSCodium repository.
+cat > /etc/yum.repos.d/vscodium.repo <<'EOF'
+[gitlab.com_paulcarroty_vscodium_repo]
+name=download.vscodium.com
+baseurl=https://download.vscodium.com/rpms/
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=https://gitlab.com/paulcarroty/vscodium-deb-rpm-repo/raw/master/pub.gpg
+metadata_expire=1h
+EOF
+
+# Replicate current layered package set from your host.
+dnf5 install -y \
+    codium \
+    fish \
+    just \
+    nodejs \
+    podman-compose \
+    steam-devices \
+    tailscale \
+    tmux \
+    vim
 
 # Use a COPR Example:
 #
