@@ -31,6 +31,7 @@ dnf5 install -y \
     steam-devices \
     tailscale \
     tmux \
+    uv \
     vim
 
 # Use a COPR Example:
